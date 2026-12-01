@@ -39,9 +39,17 @@ $('mealForm').addEventListener('submit', async (event) => {
   button.disabled = false; button.textContent = 'Get feedback';
 });
 
-$('exerciseForm').addEventListener('submit', (event) => {
-  event.preventDefault(); const name = $('exerciseInput').value.trim(); const minutes = Number($('minutesInput').value);
-  if (!name || !minutes) return; state.exercises.push({ id: crypto.randomUUID(), name, minutes, createdAt: new Date().toISOString() }); saveWellPath(state); refreshStats(); $('exerciseNotice').hidden = false; $('exerciseNotice').textContent = `${minutes} active minutes added — nice work choosing movement that works for you.`; event.target.reset();
+ $('exerciseForm').addEventListener('submit', async (event) => {
+  event.preventDefault(); const name = $('exerciseInput').value.trim(); const minutes = Number($('minutesInput').value); const button = event.submitter;
+  if (!name || !minutes) return;
+  button.disabled = true; button.textContent = 'Thinking…';
+  const feedback = $('exerciseFeedback');
+  feedback.hidden = false; feedback.textContent = 'Thinking of a few movement options…';
+  state.exercises.push({ id: crypto.randomUUID(), name, minutes, createdAt: new Date().toISOString() }); saveWellPath(state); refreshStats(); $('exerciseNotice').hidden = false; $('exerciseNotice').textContent = `${minutes} active minutes added — nice work choosing movement that works for you.`; event.target.reset();
+  try {
+    feedback.textContent = await ask(`The student logged ${minutes} minutes of ${name}. Give a few short, encouraging, student-friendly suggestions for optional gentle movements that include different body areas, such as legs, core, upper body, balance, or flexibility. Explain these are choices for variety, not exercises the student needs because something is wrong. Do not diagnose, prescribe calories, shame the student, or make medical claims. Remind them to rest and tell a trusted adult if they feel faint, very weak, have trouble breathing, or feel seriously unwell.`);
+  } catch (error) { feedback.textContent = `Your movement was saved. I could not get suggestions right now: ${error.message}`; }
+  button.disabled = false; button.textContent = 'Log it';
 });
 
 $('planButton').addEventListener('click', async (event) => {

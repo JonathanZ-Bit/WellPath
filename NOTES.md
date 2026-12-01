@@ -37,6 +37,7 @@ Then open http://127.0.0.1:3000 in a browser.
 - Status: fully working.
 - Try it: run `npm start`, open `http://127.0.0.1:3000`, enter an activity and minutes in “Log your movement,” and choose “Log it.”
 - The active-minutes total updates immediately and counts only exercise entries from today. Entries are saved in this browser.
+- After logging movement, the AI suggests optional, gentle ways to include different body areas for variety. The exercise is saved even if the AI is temporarily unavailable.
 
 ## Maybe Later
 
