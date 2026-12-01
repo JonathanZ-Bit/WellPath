@@ -39,6 +39,12 @@ Then open http://127.0.0.1:3000 in a browser.
 - The active-minutes total updates immediately and counts only exercise entries from today. Entries are saved in this browser.
 - After logging movement, the AI suggests optional, gentle ways to include different body areas for variety. The exercise is saved even if the AI is temporarily unavailable.
 
+## MVP feature check: weekly plan
+
+- Status: fully working.
+- Try it: run `npm start`, open `http://127.0.0.1:3000`, and choose “Make my plan” under “A plan made for you.”
+- The AI returns a flexible 7-day plan with a meal idea and gentle movement idea for each day. The plan is displayed safely in the page.
+
 ## Maybe Later
 
 - The user can tap I feel faint to get rest and medical help steps.
