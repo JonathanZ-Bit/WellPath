@@ -32,6 +32,12 @@ Then open http://127.0.0.1:3000 in a browser.
 - The AI reply appears in the meal card, and the meal is saved in this browser after the reply succeeds.
 - Meal feedback now includes clear “Add more of” and “You do not need to add right now” guidance without strict diet rules.
 
+## MVP feature check: exercise minutes
+
+- Status: fully working.
+- Try it: run `npm start`, open `http://127.0.0.1:3000`, enter an activity and minutes in “Log your movement,” and choose “Log it.”
+- The active-minutes total updates immediately and counts only exercise entries from today. Entries are saved in this browser.
+
 ## Maybe Later
 
 - The user can tap I feel faint to get rest and medical help steps.

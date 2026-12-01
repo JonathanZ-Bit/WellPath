@@ -2,7 +2,11 @@ import { loadWellPath, saveWellPath } from './storage.js';
 
 const state = loadWellPath();
 const $ = (id) => document.getElementById(id);
-const todayMinutes = () => state.exercises.reduce((sum, item) => sum + Number(item.minutes || 0), 0);
+const isToday = (value, now = new Date()) => {
+  const date = new Date(value);
+  return !Number.isNaN(date.getTime()) && date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+};
+const todayMinutes = () => state.exercises.filter((item) => isToday(item.createdAt)).reduce((sum, item) => sum + Number(item.minutes || 0), 0);
 
 function refreshStats() {
   $('activeMinutes').textContent = todayMinutes();
