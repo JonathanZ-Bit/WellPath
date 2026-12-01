@@ -44,6 +44,7 @@ Then open http://127.0.0.1:3000 in a browser.
 - Status: fully working.
 - Try it: run `npm start`, open `http://127.0.0.1:3000`, and choose “Make my plan” under “A plan made for you.”
 - The AI returns a flexible 7-day plan with a meal idea and gentle movement idea for each day. The plan is displayed safely in the page.
+- Guidance now explains that healthy progress means balance, rest, and listening to your body—not pushing until you are overexhausted.
 
 ## Maybe Later
 
