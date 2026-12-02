@@ -68,6 +68,7 @@ Then open http://127.0.0.1:3000 in a browser.
 - Vercel uses `vercel.json` to serve the files in `public/` and runs `api/ask.mjs` as the server function for `POST /api/ask`.
 - Leave Build Command and Output Directory blank; no framework preset or build step is needed.
 - In Vercel Project Settings → Environment Variables, add `KEYGEN_URL` and `KEYGEN_TOKEN` for every environment that should work (Production, Preview, and/or Development).
+- Keep Vercel's Root Directory blank so the root-level `api/ask.mjs` Function is included. The API route is automatic at `/api/ask`; `vercel.json` should not rewrite it to `/api/ask.mjs` as a static file.
 - Online, `getKey()` reads only the Vercel environment variables named `KEYGEN_URL` and `KEYGEN_TOKEN`; the OpenAI key is fetched server-side and is never sent to the browser.
 - Locally, `npm start` keeps using the ignored `.env` file so the same app can be tested on this computer.
 - No other Vercel setting is required. Saving remains in each browser's localStorage.
