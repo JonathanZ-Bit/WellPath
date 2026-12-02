@@ -17,12 +17,12 @@ function postJson(url, headers, body) {
 }
 
 async function readModel() {
-  const notes = await fs.readFile('NOTES.md', 'utf8');
+  const notes = await fs.readFile(new URL('../NOTES.md', import.meta.url), 'utf8');
   return notes.match(/gpt-[\w.-]*luna[\w.-]*/i)?.[0] || 'gpt-5.6-luna';
 }
 
 async function readInstructions() {
-  const brief = await fs.readFile('BRIEF.md', 'utf8');
+  const brief = await fs.readFile(new URL('../BRIEF.md', import.meta.url), 'utf8');
   return brief.slice(brief.indexOf('## My AI’s instructions'));
 }
 
