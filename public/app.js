@@ -68,4 +68,9 @@ $('askForm').addEventListener('submit', async (event) => {
   button.disabled = false; button.textContent = 'Ask WellPath AI';
 });
 
+$('faintButton').addEventListener('click', () => {
+  $('faintSteps').hidden = false;
+  $('faintSteps').querySelector('h3').focus();
+});
+
 refreshStats();

@@ -48,7 +48,7 @@ Then open http://127.0.0.1:3000 in a browser.
 
 ## Maybe Later
 
-- The user can tap I feel faint to get rest and medical help steps.
+- The user can tap “I feel faint” to see immediate rest, trusted-adult, and emergency-help steps.
 - The user can answer an age check that asks under-13s for a parent's okay.
 - The user can see a week history of meals and workouts.
 - The user can set a daily activity goal.
