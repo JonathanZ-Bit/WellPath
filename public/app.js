@@ -69,8 +69,12 @@ $('askForm').addEventListener('submit', async (event) => {
 });
 
 $('faintButton').addEventListener('click', () => {
-  $('faintSteps').hidden = false;
-  $('faintSteps').querySelector('h3').focus();
+  const steps = $('faintSteps');
+  steps.hidden = false;
+  requestAnimationFrame(() => {
+    steps.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    steps.querySelector('h3').focus({ preventScroll: true });
+  });
 });
 
 refreshStats();
