@@ -44,12 +44,13 @@ export async function askOpenAI(userMessage) {
   }
 
   const data = await response.json();
-  return data.output_text?.trim() || data.output?.flatMap((item) => item.content || []).map((part) => part.text || '').join('').trim() || 'I could not make a helpful answer this time.';
+  const answer = data.output_text?.trim() || data.output?.flatMap((item) => item.content || []).map((part) => part.text || '').join('').trim() || 'I could not make a helpful answer this time.';
+  return answer.replace(/\*\*/g, '').replace(/^[ \t]*[-*][ \t]+/gm, '').trim();
 }
 
 function callOpenAI(apiKey, model, instructions, userMessage) {
   return postJson('https://api.openai.com/v1/responses', {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${apiKey}`
-  }, JSON.stringify({ model, instructions, input: userMessage, max_output_tokens: 350 }));
+  }, JSON.stringify({ model, instructions: `${instructions}\n\nResponse style: Use smooth, plain text only. Keep answers concise with a few short sentences. Do not use Markdown, bold markers, headings, or asterisks.`, input: userMessage, max_output_tokens: 300 }));
 }
